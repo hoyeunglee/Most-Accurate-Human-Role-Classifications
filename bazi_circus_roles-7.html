@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171321">
+<title>八字 × 馬戲團角色日期映射（1200–10000）</title>
+<style>
+:root{--bg:#11101a;--panel:#1b1927;--panel2:#211e30;--text:#f5f1e8;--muted:#b8b1c7;--line:#393448;--gold:#e5bd73;--pink:#d99ab5;--green:#9bc7ae;--blue:#95b9dd;--red:#e58d83;--violet:#b5a1df;--radius:18px;--shadow:0 14px 36px #0005}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#30243b 0,#15121e 46%,#100f17 100%);color:var(--text);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:26px 18px 60px}.hero{padding:30px 28px;border:1px solid #55415d;border-radius:24px;background:linear-gradient(120deg,#33213cdd,#1b1a2bdd),repeating-linear-gradient(135deg,#ffffff09 0 1px,transparent 1px 12px);box-shadow:var(--shadow);position:relative;overflow:hidden}.hero:after{content:"✦";position:absolute;right:38px;top:15px;font-size:90px;color:#e5bd731f}.eyebrow{color:var(--gold);font-size:12px;letter-spacing:.16em;text-transform:uppercase}.hero h1{font-size:clamp(26px,4vw,42px);line-height:1.16;margin:10px 0}.hero p{max-width:780px;color:#d8d0df;margin:10px 0 0}.notice{margin-top:16px;padding:12px 14px;border-radius:12px;background:#d5a75d17;border:1px solid #d5a75d55;color:#f0dcb8;font-size:13px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 16px}.tab{border:1px solid var(--line);background:#1a1825;color:var(--muted);border-radius:999px;padding:10px 16px;cursor:pointer;font-weight:650}.tab.active{background:var(--gold);color:#211827;border-color:var(--gold)}.panel{background:linear-gradient(180deg,#211e2f,#191724);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);margin:14px 0}.panel h2{font-size:21px;margin:0 0 6px}.sub{color:var(--muted);font-size:13px;margin:0 0 16px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.field label{display:block;color:#d6cde0;font-size:12px;margin:0 0 6px}.field input,.field select,.field button{width:100%;min-height:44px;border-radius:11px;border:1px solid #4b435d;background:#12111b;color:var(--text);padding:10px 12px;font:inherit}.field input:focus,.field select:focus{outline:2px solid #d9ae6d88;border-color:var(--gold)}.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-top:14px}.btn{border:0;border-radius:11px;padding:11px 17px;background:var(--gold);color:#251a26;font-weight:750;cursor:pointer}.btn.secondary{background:#353044;color:var(--text);border:1px solid #514960}.btn:disabled{opacity:.4;cursor:not-allowed}.result-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid #5d5068;border-radius:999px;padding:5px 10px;color:#e7d9f0;background:#ffffff08;font-size:12px}.pill.gold{border-color:#9f7b48;background:#d8ae6d16;color:#f2d8a6}.pill.warn{border-color:#b37b57;background:#c77c4919;color:#f2c6a6}.pill.good{border-color:#608e77;background:#76ba9018;color:#b8e2c8}
+.pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}.pillar{padding:15px 10px;text-align:center;border:1px solid #4b435d;border-radius:15px;background:linear-gradient(180deg,#302a40,#211e2d)}.pillar .label{color:var(--muted);font-size:12px}.pillar .big{font-size:28px;font-weight:800;letter-spacing:.08em;margin:5px 0;color:#f1d7a8}.pillar .small{color:#cfc4d9;font-size:12px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}.role-card{border:1px solid #51475f;border-radius:15px;padding:16px;background:linear-gradient(145deg,#30283a,#201d2d)}.role-card .kicker{color:var(--gold);font-size:11px;letter-spacing:.1em}.role-card h3{margin:5px 0;font-size:19px}.role-card p{color:#d0c7d9;font-size:13px;margin:0}.element-bars{display:grid;gap:10px;margin-top:13px}.barrow{display:grid;grid-template-columns:54px 1fr 42px;gap:9px;align-items:center;font-size:13px}.bar{height:11px;border-radius:20px;background:#12111b;overflow:hidden}.bar span{display:block;height:100%;border-radius:20px}.wood{background:#75b68c}.fire{background:#dc806f}.earth{background:#d9b36c}.metal{background:#b9c5d5}.water{background:#6fa4d2}.two-col{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:13px;margin-top:14px}table{width:100%;border-collapse:collapse;min-width:690px}th,td{text-align:left;padding:9px 11px;border-bottom:1px solid #373244;font-size:13px}th{color:#e8d8b5;background:#292537;position:sticky;top:0}td{color:#e5ddea}tr:last-child td{border-bottom:0}tbody tr:hover{background:#ffffff08}.date-link{color:#f0d39b;text-decoration:underline;text-decoration-color:#a98a5d;cursor:pointer;background:none;border:0;font:inherit;padding:0}.pagination{display:flex;align-items:center;gap:10px;justify-content:flex-end;margin-top:12px;color:var(--muted);font-size:13px}.mini{font-size:12px;color:var(--muted)}.dictionary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dict-item{padding:13px;border:1px solid #443d53;border-radius:13px;background:#201d2b}.dict-item strong{color:#f0d39b}.dict-item span{color:var(--muted);font-size:12px}.hidden{display:none!important}.footer{color:#a9a0b5;font-size:12px;line-height:1.6;margin:22px 4px}.footer a{color:#e3c68f}.warning-box{background:#8d5d3518;border:1px solid #9c744b66;border-radius:12px;padding:11px 13px;color:#e9c7a6;font-size:13px;margin-top:12px}.success-box{background:#58866a18;border:1px solid #58866a66;border-radius:12px;padding:11px 13px;color:#b8dfc4;font-size:13px;margin-top:12px}.muted{color:var(--muted)}
+/* Custom date picker supports the full 1200–10000 range; native date inputs often stop at year 9999. */
+.date-field{position:relative;z-index:5}.date-input-row{display:flex;gap:7px}.date-input-row input{min-width:0;flex:1}.picker-toggle{flex:0 0 auto;width:auto!important;min-width:48px;padding:9px 12px!important;cursor:pointer;border:1px solid #756044!important;background:#30283a!important;color:#f2d8a6!important}.date-picker{position:absolute;left:0;top:calc(100% - 1px);width:min(360px,calc(100vw - 42px));padding:13px;border:1px solid #71617d;border-radius:15px;background:#211e2f;box-shadow:0 18px 42px #000a;z-index:30}.date-picker.hidden{display:none}.date-picker-toolbar{display:grid;grid-template-columns:34px minmax(88px,1fr) 78px 52px 34px;gap:6px;align-items:center}.date-picker-toolbar button,.date-picker-toolbar select,.date-picker-toolbar input,.date-picker-quick button{min-height:38px;border:1px solid #514960;border-radius:9px;background:#12111b;color:var(--text);font:inherit;padding:6px 8px}.date-picker-toolbar button{font-size:20px;cursor:pointer;color:#f0d39b}.date-picker .date-picker-toolbar button{width:auto;min-height:38px;padding:6px 8px}.date-picker .date-picker-toolbar #applyPickerYear{font-size:12px;white-space:nowrap}.date-picker-toolbar input{width:100%;min-width:0}.date-picker-toolbar select{width:100%;min-width:0}.date-picker-quick{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:10px 0;color:var(--muted);font-size:12px}.date-picker .date-picker-quick button{width:auto;min-height:32px;cursor:pointer;color:#f0d39b;padding:5px 10px}.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.calendar-weekday{text-align:center;color:#bcb2c9;font-size:11px;padding:4px 0}.calendar-day,.calendar-empty{min-height:37px}.date-picker .calendar-day{width:100%;min-height:37px;padding:4px 0;border:1px solid transparent;border-radius:9px;background:#302a40;color:#f5f1e8;cursor:pointer;font:inherit}.calendar-day:hover{border-color:var(--gold);background:#493a4f}.calendar-day.selected{background:var(--gold);color:#211827;font-weight:800}.calendar-day.today:not(.selected){border-color:#8db99e;color:#bfe3ca}.calendar-day:focus-visible,.picker-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.date-picker-help{display:block;color:var(--muted);font-size:11px;margin-top:8px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:1fr}.two-col{grid-template-columns:1fr}}
+@media(max-width:560px){.wrap{padding:14px 10px 40px}.hero{padding:22px 17px}.panel{padding:15px}.grid{grid-template-columns:1fr 1fr}.pillars{grid-template-columns:repeat(2,minmax(0,1fr))}.dictionary{grid-template-columns:1fr}.actions .btn{flex:1}.hero:after{right:15px;font-size:62px}}
+
+/* Compatibility, wellbeing-symbolism and favorable-date search */
+.match-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.match-status{margin-top:13px;padding:11px 13px;border-radius:12px;background:#ffffff08;border:1px solid #514960;color:#d9d0e3;font-size:13px}
+.match-results{margin-top:14px;overflow:auto;border:1px solid var(--line);border-radius:13px}
+.match-results table{min-width:850px}
+.score-cell{font-variant-numeric:tabular-nums;font-weight:800;color:#f2d8a6;white-space:nowrap}
+.score-high{color:#b8e2c8}.score-mid{color:#f2d8a6}.score-low{color:#e9b4a9}
+.match-note{margin-top:12px;padding:12px 14px;border-radius:12px;background:#8d5d3518;border:1px solid #9c744b66;color:#e9c7a6;font-size:12px;line-height:1.6}
+.match-reason{max-width:360px;color:#cfc5d9;font-size:12px}.match-direction{display:inline-block;padding:4px 8px;border-radius:999px;font-size:11px;font-weight:800;line-height:1.4;white-space:nowrap}.match-mutual{color:#b8e2c8;background:#76ba9018;border:1px solid #608e77}.match-oneway{color:#f2d8a6;background:#d8ae6d16;border:1px solid #9f7b48}.match-none{color:#e9b4a9;background:#e58d8318;border:1px solid #925c57}
+@media(max-width:850px){.match-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.match-grid{grid-template-columns:1fr 1fr}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="eyebrow">BaZi calendar · circus archetypes</div>
+  <h1>八字 × 馬戲團角色<br><span style="color:var(--gold)">1200–10000 出生日映射</span></h1>
+  <p>輸入出生日期，查看年柱、月柱、日柱及對應的馬戲團角色。可選填出生時間以補上時柱；亦可逐年瀏覽每一天的角色對照。</p>
+  <div class="notice"><strong>重要說明：</strong>出生日期而沒有出生時間，只能作三柱日期映射，並非完整八字。公元 1200–10000 年均以延伸公曆日期格式輸入；歷史年份的曆法換算與遠未來節氣位置並非高精度天文曆算，年份距離現代越遠，不確定性越大。角色名稱是本工具創作的趣味象徵分類，不是傳統命理的標準斷語，也不能用來判斷一個人的性格、命運或可信程度。</div>
+</header>
+<nav class="tabs" aria-label="工具分頁">
+  <button class="tab active" data-tab="lookup">出生日期命盤</button>
+  <button class="tab" data-tab="year">全年日期對照</button>
+  <button class="tab" data-tab="dictionary">角色映射字典</button>
+</nav>
+
+<section id="lookup" class="tabview">
+  <div class="panel">
+    <h2>輸入出生日期</h2>
+    <p class="sub">日期範圍：1200 年 1 月 1 日至 10000 年 12 月 31 日。時間可留空；留空時以當地中午估算年、月柱，並不產生時柱。</p>
+    <div class="grid">
+      <div class="field date-field"><label for="birthDate">出生日期</label><div class="date-input-row"><input id="birthDate" type="text" inputmode="numeric" autocomplete="bday" placeholder="YYYY-MM-DD（例如 10000-01-01）" pattern="[0-9]{4,5}-[0-9]{2}-[0-9]{2}" value="2000-01-01" aria-describedby="birthDateHelp"><button type="button" class="picker-toggle" id="toggleDatePicker" aria-label="開啟出生日期選擇器" aria-expanded="false" aria-controls="datePicker" title="開啟日曆">日曆</button></div><span id="birthDateHelp" class="mini">可直接輸入日期，或按「日曆」選擇；支援 1200 至 10000 年。</span>
+        <div id="datePicker" class="date-picker hidden" role="dialog" aria-label="選擇出生日期">
+          <div class="date-picker-toolbar"><button type="button" id="prevMonth" aria-label="上一個月">‹</button><select id="pickerMonth" aria-label="選擇月份"></select><input id="pickerYear" type="number" min="1200" max="10000" step="1" value="2000" aria-label="選擇年份"><button type="button" id="applyPickerYear">前往</button><button type="button" id="nextMonth" aria-label="下一個月">›</button></div>
+          <div class="date-picker-quick"><span>輸入年份後按「前往」，再點選日期</span><button type="button" id="pickerToday">今天</button></div>
+          <div class="calendar-grid" id="calendarGrid" role="grid" aria-label="月曆"></div>
+          <span class="date-picker-help">年份範圍：1200–10000。日曆採延伸公曆計算。</span>
+        </div>
+      </div>
+      <div class="field"><label for="birthTime">出生時間（選填）</label><input id="birthTime" type="time" value=""></div>
+      <div class="field"><label for="zone">出生地時區</label><select id="zone"><option value="Asia/Hong_Kong" selected>香港／北京／台北（UTC+8）</option><option value="America/Los_Angeles">洛杉磯（自動夏令時間）</option><option value="Europe/London">倫敦（自動夏令時間）</option><option value="Asia/Tokyo">東京（UTC+9）</option><option value="UTC">UTC</option><option value="Asia/Singapore">新加坡（UTC+8）</option></select></div>
+      <div class="field"><label for="mode">映射方式</label><select id="mode"><option value="creative" selected>趣味角色映射（建議）</option><option value="classic">只顯示干支與五行</option></select></div>
+    </div>
+    <div class="actions"><button class="btn" id="calculate">計算命盤與角色</button><button class="btn secondary" id="todayExample">載入今天日期</button></div>
+    <div id="lookupError" class="warning-box hidden" role="alert"></div>
+  </div>
+  <div id="result" class="panel">
+    <div class="result-head"><div><h2>出生日期分析</h2><p class="sub" id="resultSubtitle">日期計算結果</p></div><div id="resultPills"></div></div>
+    <div class="pillars" id="pillars"></div>
+    <div id="boundaryNote"></div>
+    <div id="roleCards" class="cards"></div>
+    <div class="two-col" style="margin-top:16px">
+      <div class="role-card"><div class="kicker">FIVE ELEMENTS 五行分布</div><h3>五行出現權重</h3><p>按本工具納入的天干及地支藏干作簡化統計；不是完整旺衰、格局或喜用神判斷。</p><div class="element-bars" id="elementBars"></div></div>
+      <div class="role-card"><div class="kicker">HOW TO READ</div><h3>角色如何得出？</h3><p>主角色由日柱天干（日主）映射；副角色取三柱／四柱中權重最高的五行；第三項由日支作為舞台風格象徵；第四項是照護角色：金元素最高／並列最高時加入醫療官，木元素最高／並列最高時加入獸醫。這些都是創意象徵規則，不代表現實職業或醫療能力。</p><div class="warning-box" style="margin-top:12px">若出生日期接近立春或其他「節」交界，出生時間和時區可能改變年柱或月柱。請勿只按公曆月份直接推斷。</div></div>
+    </div>
+  </div>
+
+  <div class="panel" id="compatibilityPanel">
+    <h2>伴侶相合、身心平衡與順運搜尋</h2>
+    <p class="sub">以本頁上方輸入的出生日期／時間作為基準命盤，搜尋指定年份範圍內較相合的候選出生日期與時辰。每個日期會測試十二個時辰，並分別計算「基準方 → 候選方」及「候選方 → 基準方」，辨別互相相合或單向相合。</p>
+    <div class="notice"><strong>使用說明：</strong>這是按本工具自訂的干支、五行生剋、地支合沖及五行平衡權重所作的娛樂性比較，不是傳統八字公認的配偶算法。分數不代表某人必然適合結婚、成為女朋友／伴侶、健康良好或帶來好運；「身心平衡」只指五行象徵分布，不是醫療或心理健康評估。「互相相合」只表示兩個命盤方向的自訂分數均達門檻，不能證明現實中雙方互相喜歡或感情互惠。</div>
+    <div class="match-grid">
+      <div class="field"><label for="matchStartYear">候選出生年份（由）</label><input id="matchStartYear" type="number" min="1200" max="10000" step="1" value="1995"></div>
+      <div class="field"><label for="matchEndYear">候選出生年份（至）</label><input id="matchEndYear" type="number" min="1200" max="10000" step="1" value="2005"></div>
+      <div class="field"><label for="matchPurpose">搜尋重點</label><select id="matchPurpose"><option value="all">全面：伴侶＋身心＋順運</option><option value="love">伴侶／戀愛相合優先</option><option value="wellbeing">身心平衡象徵優先</option><option value="luck">共同順運象徵優先</option></select></div>
+      <div class="field"><label for="matchThreshold">結果篩選</label><select id="matchThreshold"><option value="most">最相合（至少一方 85 分以上）</option><option value="quite" selected>頗相合（至少一方 70 分以上）</option><option value="top">顯示排名最高的候選（不設門檻）</option></select></div>
+    </div>
+    <div class="actions"><button class="btn" id="runMatchSearch">搜尋相合生日與時辰</button><button class="btn secondary" id="resetMatchYears">按基準出生年份重設範圍</button><button class="btn secondary" id="downloadMatchCsv" disabled>匯出配對 CSV</button></div>
+    <div id="matchStatus" class="match-status" aria-live="polite">先在上方輸入基準出生日期；如有出生時間，請一併填寫，然後按「搜尋相合生日與時辰」。預設搜尋基準年份前後各五年。</div>
+    <div id="matchResults" class="match-results hidden"><table><thead><tr><th>候選出生日期</th><th>最佳出生時辰</th><th>相合方向</th><th>基準方 → 候選方</th><th>候選方 → 基準方</th><th>雙向平均</th><th>伴侶／戀愛平均</th><th>心性節奏平均</th><th>身心平衡平均</th><th>共同順運平均</th><th>匹配原因</th></tr></thead><tbody id="matchRows"></tbody></table></div>
+    <div class="match-note"><strong>計算範圍與限制：</strong>搜尋年份最多可跨 100 年，避免瀏覽器一次處理數百萬個日期及時辰。工具會逐日計算，並檢查十二個時辰；節氣交界附近會以各候選時刻重新計算年／月柱。方向分數分別代表雙方視角：「基準方 → 候選方」是以基準命盤評估候選命盤，反向欄則以候選命盤評估基準命盤。「互相相合」表示兩個方向都達到當前門檻；「單向相合」表示只有一方達標。這只代表模型分數方向，不代表真實感情意願。搜尋篩選依兩個方向中較高的分數是否達標，讓單向相合的候選也能顯示；「雙向平均」則另外列出兩邊平均分。選擇「顯示排名最高的候選」時，方向狀態以 70 分作參考門檻。出生時間未填時，基準命盤只有三柱，配對參考資料較少。遠古及遠未來年份仍受本頁低精度節氣近似公式限制。</div>
+  </div>
+</section>
+
+<section id="year" class="tabview hidden">
+  <div class="panel">
+    <h2>全年日期角色對照</h2>
+    <p class="sub">選擇 1200–10000 任一年，工具會逐日計算該年的角色映射。可按主角色、五行副角色、日支舞台風格或照護角色篩選；亦可用搜尋欄查找所有角色的中文名、英文名及別稱。點擊日期可載入上方命盤。</p>
+    <div class="grid">
+      <div class="field"><label for="yearSelect">出生年份</label><input id="yearSelect" type="number" min="1200" max="10000" step="1" value="2000"></div>
+      <div class="field"><label for="yearZone">時區</label><select id="yearZone"><option value="Asia/Hong_Kong" selected>香港／北京／台北（UTC+8）</option><option value="America/Los_Angeles">洛杉磯（自動夏令時間）</option><option value="Europe/London">倫敦（自動夏令時間）</option><option value="Asia/Tokyo">東京（UTC+9）</option><option value="UTC">UTC</option><option value="Asia/Singapore">新加坡（UTC+8）</option></select></div>
+      <div class="field"><label for="roleFilter">角色篩選（主／副／日支／照護）</label><select id="roleFilter"><option value="all">全部角色</option></select></div>
+      <div class="field"><label for="dateSearch">搜尋日期、任何角色或干支</label><input id="dateSearch" type="search" placeholder="例如 小丑、醫療官、獸醫、Doctor、Vet、03-14、甲子、申"></div>
+    </div>
+    <div class="actions"><button class="btn" id="buildYear">產生全年對照</button><button class="btn secondary" id="clownFilter">只看小丑（申日）</button><button class="btn secondary" id="downloadCsv">匯出目前篩選 CSV</button></div>
+    <div id="yearSummary" class="success-box hidden"></div>
+    <div class="table-wrap"><table><thead><tr><th>出生日期</th><th>年柱</th><th>月柱</th><th>日柱</th><th>主角色</th><th>五行副角色</th><th>日支角色（地支／生肖）</th><th>照護角色（五行象徵）</th></tr></thead><tbody id="yearRows"><tr><td colspan="8" class="muted">請選擇年份並按「產生全年對照」。</td></tr></tbody></table></div>
+    <div class="pagination"><span id="pageInfo">尚未產生</span><button class="btn secondary" id="prevPage">上一頁</button><button class="btn secondary" id="nextPage">下一頁</button></div>
+  </div>
+</section>
+
+<section id="dictionary" class="tabview hidden">
+  <div class="panel">
+    <h2>搜尋全部馬戲團角色</h2>
+    <p class="sub">可搜尋主角色、五行副角色、十二地支角色、醫療官及獸醫；支援中文、英文和角色描述。</p>
+    <div class="field"><label for="allRoleSearch">搜尋角色</label><input id="allRoleSearch" type="search" placeholder="例如 團長、馴獸師、魔術師、小丑、醫療官、獸醫、Doctor、Veterinarian"></div>
+    <div class="dictionary" id="allRoleSearchResults" style="margin-top:12px"></div>
+    <p class="mini" id="allRoleSearchCount" aria-live="polite">顯示全部角色映射。</p>
+  </div>
+  <div class="panel">
+    <h2>十天干：主角色映射</h2>
+    <p class="sub">出生日期的日柱天干，決定這個創意系統中的主角色。</p>
+    <div class="dictionary" id="stemDictionary"></div>
+  </div>
+  <div class="panel">
+    <h2>五行：副角色映射</h2>
+    <p class="sub">以命盤中簡化統計的主要五行，映射一個輔助舞台角色。</p>
+    <div class="dictionary" id="elementDictionary"></div>
+  </div>
+  <div class="panel">
+    <h2>照護角色：醫療官與獸醫</h2>
+    <p class="sub">這兩個角色由五行最高權重作趣味分類，並非傳統八字的固定職業對應。</p>
+    <div class="dictionary" id="careDictionary"></div>
+  </div>
+  <div class="panel">
+    <h2>十二地支：舞台風格映射</h2>
+    <p class="sub">日支對應一種象徵性舞台風格；不是把生肖等同於真實人格。</p>
+    <div class="dictionary" id="branchDictionary"></div>
+    <div class="success-box"><strong>角色映射規則：</strong>日柱地支為「申」（生肖猴）映射為「小丑／雜耍師」；五行最高權重包含金時加入「醫療官（Doctor）」；五行最高權重包含木時加入「獸醫（Veterinarian）」。並列最高時可同時出現多個照護角色。這是本工具的創意分類，不是傳統八字的固定命理結論。</div>
+  </div>
+</section>
+
+<div class="footer">
+  <strong>計算方法與限制：</strong>年柱按立春作年份分界；月柱按十二個「節」的太陽黃經區間推算，月干按五虎遁公式；日柱按公曆儒略日數換算六十甲子。照護角色是額外創意分類：金為最高／並列最高映射醫療官，木為最高／並列最高映射獸醫。時柱只有在填入出生時間時才計算。太陽位置採用單頁內的低精度天文近似公式，適合教育／趣味用途；此近似模型並非為公元 1200–10000 年的高精度歷史／未來曆算而設，距離現代越遠，節氣與年／月柱估算的不確定性越大；在節氣交界附近，應以精確出生時間及可靠曆算資料核對。本工具未按出生地經度校正真太陽時；不同門派對子時換日、真太陽時等細節可能有不同約定。<br>
+  參考：<a href="https://www.hko.gov.hk/en/gts/astronomy/Solar_Term.htm" target="_blank" rel="noopener">香港天文台：二十四節氣日期及時間</a>；<a href="https://fourpillars.pro/articles/285" target="_blank" rel="noopener">四柱：立春與月份節氣</a>；<a href="https://tttkmbb.com/lunar/bazi-four-pillars" target="_blank" rel="noopener">四柱計算公式概述</a>。本工具不作人生預測、婚戀判斷或任何高風險決策用途。
+</div>
+</div>
+<script>
+'use strict';
+const STEMS=['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
+const STEM_PINYIN=['Jiǎ','Yǐ','Bǐng','Dīng','Wù','Jǐ','Gēng','Xīn','Rén','Guǐ'];
+const STEM_POLARITY=['陽','陰','陽','陰','陽','陰','陽','陰','陽','陰'];
+const STEM_ELEMENT=['wood','wood','fire','fire','earth','earth','metal','metal','water','water'];
+const BRANCHES=['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
+const ANIMALS=['鼠','牛','虎','兔','龍','蛇','馬','羊','猴','雞','狗','豬'];
+const ELEMENTS=['wood','fire','earth','metal','water'];
+const EL_NAME={wood:'木',fire:'火',earth:'土',metal:'金',water:'水'};
+const EL_CLASS={wood:'wood',fire:'fire',earth:'earth',metal:'metal',water:'water'};
+const STEM_ROLE=[
+ {name:'團長／節目策劃',en:'Ringmaster & Show Planner',desc:'象徵開拓方向、提出構想、把不同演出串連成整體。'},
+ {name:'空中飛人／柔術師',en:'Aerialist & Contortionist',desc:'象徵柔韌、協調、善於因應變化的舞台表現。'},
+ {name:'魔術師／台前主秀',en:'Magician & Headline Performer',desc:'象徵表達力、舞台存在感，以及把概念呈現給觀眾。'},
+ {name:'音樂師／燈光藝術家',en:'Musician & Lighting Artist',desc:'象徵細膩的節奏感、氣氛營造及幕後美學。'},
+ {name:'大力士／安全總監',en:'Strongman & Safety Lead',desc:'象徵承擔、穩定、力量與安全責任。'},
+ {name:'舞台監督／後勤統籌',en:'Stage Manager & Coordinator',desc:'象徵照顧細節、流程管理與支援整個團隊。'},
+ {name:'特技演員／器械表演者',en:'Stunt & Rigging Performer',desc:'象徵執行力、規則意識及對技術細節的掌握。'},
+ {name:'精準雜技師／服裝設計',en:'Precision Acrobat & Costume Designer',desc:'象徵精緻、審美、講究品質和準確度。'},
+ {name:'幻術師／逃脫表演者',en:'Illusionist & Escape Artist',desc:'象徵流動、轉換角度、尋找不同解法。'},
+ {name:'說書人／占卜表演者',en:'Storyteller & Fortune-Teller',desc:'象徵直覺、想像、敘事與留意細微訊息。'}
+];
+const ELEMENT_ROLE={
+ wood:{name:'雜技師／空中飛人',desc:'木的舞台象徵成長、延展、創意及靈活調整。'},
+ fire:{name:'魔術師／主持人',desc:'火的舞台象徵亮相、熱度、感染力及表達。'},
+ earth:{name:'舞台監督／道具統籌',desc:'土的舞台象徵承托、組織、流程及穩定。'},
+ metal:{name:'器械技師／精密特技師',desc:'金的舞台象徵工具、規格、技藝及精準。'},
+ water:{name:'幻術師／音樂敘事者',desc:'水的舞台象徵流動、變化、想像及敘事。'}
+};
+// Additional care-role layer: deliberately creative Five-Element symbolism, not a traditional BaZi rule.
+const CARE_ROLE={
+ metal:{id:'doctor',name:'醫療官（Doctor）',en:'Medical Officer / Doctor',desc:'金的象徵取其精準、診斷工具、觀察與照護流程；映射為照顧馬戲團人員的醫療官。',aliases:'醫生 醫師 醫療人員 medical medic doctor physician'},
+ wood:{id:'veterinarian',name:'獸醫（Veterinarian）',en:'Veterinarian / Vet',desc:'木的象徵取其生命、生長與復原；映射為照顧馬戲團動物健康的獸醫。',aliases:'獸醫師 動物醫生 animal doctor veterinary vet'}
+};
+const BRANCH_ROLE=[
+ {name:'幕後觀察員',desc:'鼠：靈活穿梭、留意訊息與場面變化。'},
+ {name:'道具與場務管理',desc:'牛：穩定支援、搬運與維持演出秩序。'},
+ {name:'馴獸師／動物護理員',desc:'虎：象徵大型動物照護、訓練知識與安全管理；不代表可以完全控制野生動物。'},
+ {name:'舞者／服裝表演者',desc:'兔：細節、節奏、優雅與協調。'},
+ {name:'壓軸主秀',desc:'龍：大型場面、想像力與焦點感。'},
+ {name:'幻術／近景魔術',desc:'蛇：技巧、細節與神秘感。'},
+ {name:'馬術師／動態表演者',desc:'馬：速度、節奏與動態表現。'},
+ {name:'布景／服裝藝術家',desc:'羊：美感、手作與團隊配合。'},
+ {name:'小丑／雜耍師',desc:'申（猴）：在本工具中，日柱地支為「申」的日期映射為小丑／雜耍師，象徵靈巧、即興、互動與變化。'},
+ {name:'報幕員／時間管理',desc:'雞：準時、提示、清晰傳達節目流程。'},
+ {name:'安全員／守場人',desc:'狗：保護場地、守望流程與團隊安全。'},
+ {name:'音樂／故事表演者',desc:'豬：節奏、氣氛、款待與觀眾體驗。'}
+];
+const HIDDEN={
+ 0:[[9,1]], 1:[[5,.6],[9,.2],[7,.2]], 2:[[0,.6],[2,.2],[4,.2]], 3:[[1,1]],
+ 4:[[4,.6],[1,.2],[9,.2]], 5:[[2,.6],[4,.2],[6,.2]], 6:[[3,.7],[5,.3]],
+ 7:[[5,.6],[3,.2],[1,.2]], 8:[[6,.6],[8,.2],[4,.2]], 9:[[7,1]],
+ 10:[[4,.6],[7,.2],[3,.2]], 11:[[8,.7],[0,.3]]
+};
+const $=id=>document.getElementById(id);
+const mod=(n,m)=>((n%m)+m)%m;
+function dateParts(s){const a=s.split('-').map(Number);return {y:a[0],m:a[1],d:a[2]};}
+const timeZoneFormatterCache=new Map();
+function localDateTimeToUtc(dateStr,timeStr,tz){
+ const {y,m,d}=dateParts(dateStr);const [hh,mm]=(timeStr||'12:00').split(':').map(Number);
+ const target=Date.UTC(y,m-1,d,hh||0,mm||0,0);let guess=target;
+ let fmt=timeZoneFormatterCache.get(tz);if(!fmt){fmt=new Intl.DateTimeFormat('en-GB',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});timeZoneFormatterCache.set(tz,fmt);}
+ for(let i=0;i<4;i++){
+  const parts=Object.fromEntries(fmt.formatToParts(new Date(guess)).filter(p=>p.type!=='literal').map(p=>[p.type,p.value]));
+  const rendered=Date.UTC(+parts.year,+parts.month-1,+parts.day,+parts.hour,+parts.minute,+parts.second);
+  const diff=target-rendered;guess+=diff;if(Math.abs(diff)<1000)break;
+ }
+ return new Date(guess);
+}
+// Meeus-style low-precision apparent geocentric solar longitude, sufficient for a recreational calendar estimate.
+function solarLongitude(date){
+ const jd=date.getTime()/86400000+2440587.5;const T=(jd-2451545.0)/36525;
+ const L0=mod(280.46646+T*(36000.76983+0.0003032*T),360);
+ const M=mod(357.52911+T*(35999.05029-0.0001537*T),360)*Math.PI/180;
+ const C=(1.914602-T*(0.004817+0.000014*T))*Math.sin(M)+(0.019993-0.000101*T)*Math.sin(2*M)+0.000289*Math.sin(3*M);
+ const omega=(125.04-1934.136*T)*Math.PI/180;
+ return mod(L0+C-0.00569-0.00478*Math.sin(omega),360);
+}
+function jdn(y,m,d){return Math.floor(Date.UTC(y,m-1,d)/86400000)+2440588;}
+function pillar(stem,branch){return STEMS[stem]+BRANCHES[branch];}
+function calculate(dateStr,timeStr,tz){
+ if(!/^\d{4,5}-\d{2}-\d{2}$/.test(dateStr))throw new Error('請用 YYYY-MM-DD 格式輸入出生日期，例如 1988-06-15 或 10000-01-01。');
+ const {y,m,d}=dateParts(dateStr);if(y<1200||y>10000)throw new Error('出生年份必須介乎 1200 至 10000。');
+ const leap=(y%4===0&&y%100!==0)||y%400===0;const monthDays=[31,leap?29:28,31,30,31,30,31,31,30,31,30,31];
+ if(m<1||m>12||d<1||d>monthDays[m-1])throw new Error('日期不存在，請檢查月份及日期。');
+ const hasTime=!!timeStr;const utc=localDateTimeToUtc(dateStr,timeStr||'12:00',tz);const lon=solarLongitude(utc);
+ const monthIndex=Math.floor(mod(lon-315,360)/30);const baziYear=y-(monthIndex===11?1:0);
+ const ys=mod(baziYear-4,10),yb=mod(baziYear-4,12);
+ const ms=mod((ys%5)*2+2+monthIndex,10),mb=mod(2+monthIndex,12);
+ const dayIndex=mod(jdn(y,m,d)+49,60),ds=dayIndex%10,db=dayIndex%12;
+ let hs=null,hb=null;
+ if(hasTime){const hour=+timeStr.slice(0,2);hb=mod(Math.floor((hour+1)/2),12);hs=mod((ds%5)*2+hb,10);}
+ const pillars=[{label:'年柱',s:ys,b:yb},{label:'月柱',s:ms,b:mb},{label:'日柱',s:ds,b:db}];if(hasTime)pillars.push({label:'時柱',s:hs,b:hb});
+ const scores={wood:0,fire:0,earth:0,metal:0,water:0};
+ pillars.forEach(p=>{scores[STEM_ELEMENT[p.s]]+=1;HIDDEN[p.b].forEach(([si,w])=>scores[STEM_ELEMENT[si]]+=w);});
+ const max=Math.max(...Object.values(scores));const dominant=ELEMENTS.filter(e=>Math.abs(scores[e]-max)<1e-8);
+ const angle=mod(lon-315,30);const boundaryDist=Math.min(angle,30-angle);
+ return {dateStr,timeStr,tz,utc,lon,monthIndex,baziYear,ys,yb,ms,mb,dayIndex,ds,db,hs,hb,pillars,scores,dominant,hasTime,boundaryDist};
+}
+function shortEl(e){return EL_NAME[e]}
+function careRoles(c){return c.dominant.filter(e=>CARE_ROLE[e]).map(e=>CARE_ROLE[e]);}
+function makeRoleCards(c){
+ const main=STEM_ROLE[c.ds];const branch=BRANCH_ROLE[c.db];
+ const care=careRoles(c);
+ return [
+  {kicker:'主角色 · 日主天干 '+STEMS[c.ds],name:main.name,en:main.en,desc:main.desc},
+  {kicker:'副角色 · 五行 '+c.dominant.map(shortEl).join('／'),name:c.dominant.map(e=>ELEMENT_ROLE[e].name).join('／'),en:'Supporting archetype',desc:c.dominant.map(e=>ELEMENT_ROLE[e].desc).join(' ')},
+  {kicker:'舞台風格 · 日支 '+BRANCHES[c.db]+'（'+ANIMALS[c.db]+'）',name:branch.name,en:'Stage-style symbol',desc:branch.desc},
+  {kicker:'照護角色 · 五行 '+c.dominant.map(shortEl).join('／'),name:care.length?care.map(r=>r.name).join('／'):'沒有觸發醫療官／獸醫映射',en:care.length?care.map(r=>r.en).join(' / '):'No care-role mapping',desc:care.length?care.map(r=>r.desc).join(' '):'本工具只在金或木為最高權重時加入對應照護角色；其他五行組合不會自動指定醫療官或獸醫。'}
+ ];
+}
+function render(c){
+ $('resultSubtitle').textContent=`${c.dateStr}${c.hasTime?' '+c.timeStr:''} · ${c.tz} · 太陽黃經約 ${c.lon.toFixed(2)}°`;
+ $('resultPills').innerHTML=`<span class="pill gold">日主：${STEMS[c.ds]} ${STEM_POLARITY[c.ds]}${EL_NAME[STEM_ELEMENT[c.ds]]}</span> <span class="pill">${c.hasTime?'四柱時間版':'日期三柱版'}</span>`;
+ $('pillars').innerHTML=c.pillars.map(p=>`<div class="pillar"><div class="label">${p.label}</div><div class="big">${pillar(p.s,p.b)}</div><div class="small">${STEM_POLARITY[p.s]}${EL_NAME[STEM_ELEMENT[p.s]]} · ${ANIMALS[p.b]}（${BRANCHES[p.b]}）</div></div>`).join('');
+ let note='';if(!c.hasTime)note='<div class="warning-box">你沒有輸入出生時間：工具以當地中午作為節氣邊界估算，因此不顯示時柱。若出生日期正好接近節氣交界，實際年柱或月柱可能不同。</div>';
+ if(c.boundaryDist<0.65)note+='<div class="warning-box">這個出生時刻接近太陽節氣交界（依太陽黃經估算）。請用準確出生時間及可靠節氣曆核對年柱／月柱；日期版結果尤其可能有差異。</div>';
+ $('boundaryNote').innerHTML=note;
+ $('roleCards').innerHTML=makeRoleCards(c).map((r,i)=>`<article class="role-card"><div class="kicker">${r.kicker}</div><h3>${r.name}</h3><p style="color:#edcf9d;margin-bottom:7px">${r.en}</p><p>${r.desc}</p></article>`).join('');
+ $('roleCards').classList.toggle('hidden',$('mode').value==='classic');
+ const sum=Object.values(c.scores).reduce((a,b)=>a+b,0);
+ $('elementBars').innerHTML=ELEMENTS.map(e=>`<div class="barrow"><strong>${EL_NAME[e]}</strong><div class="bar"><span class="${EL_CLASS[e]}" style="width:${sum?c.scores[e]/sum*100:0}%"></span></div><span>${c.scores[e].toFixed(1)}</span></div>`).join('');
+}
+function showError(msg){$('lookupError').textContent=msg;$('lookupError').classList.remove('hidden');}
+function clearError(){$('lookupError').textContent='';$('lookupError').classList.add('hidden');}
+function calcCurrent(){clearError();try{const c=calculate($('birthDate').value,$('birthTime').value,$('zone').value);render(c);}catch(e){showError(e.message||'計算時發生錯誤。');}}
+
+// Relationship and symbolic-balance matching. These are custom entertainment scores, not traditional or validated predictions.
+const GENERATES={wood:'fire',fire:'earth',earth:'metal',metal:'water',water:'wood'};
+const CONTROLS={wood:'earth',earth:'water',water:'fire',fire:'metal',metal:'wood'};
+const SIX_HARMONY=[[0,1],[2,11],[3,10],[4,9],[5,8],[6,7]];
+const THREE_HARMONY=[[8,0,4],[5,9,1],[2,6,10],[11,3,7]];
+const SIX_CLASH=[[0,6],[1,7],[2,8],[3,9],[4,10],[5,11]];
+const SIX_HARM=[[0,7],[1,6],[2,5],[3,4],[8,11],[9,10]];
+const HOUR_STARTS=['23:00','01:00','03:00','05:00','07:00','09:00','11:00','13:00','15:00','17:00','19:00','21:00'];
+const HOUR_RANGES=['23:00–00:59','01:00–02:59','03:00–04:59','05:00–06:59','07:00–08:59','09:00–10:59','11:00–12:59','13:00–14:59','15:00–16:59','17:00–18:59','19:00–20:59','21:00–22:59'];
+let matchResultsData=[];let matchSearchToken=0;
+function normalizedElements(c){const total=Object.values(c.scores).reduce((a,b)=>a+b,0)||1;return Object.fromEntries(ELEMENTS.map(e=>[e,c.scores[e]/total]));}
+function entropyBalance(distribution){let h=0;ELEMENTS.forEach(e=>{const p=distribution[e]||0;if(p>0)h-=p*Math.log(p);});return Math.max(0,Math.min(100,h/Math.log(5)*100));}
+function branchRelation(a,b){
+ if(a===b)return {score:82,label:'同支'};
+ if(SIX_HARMONY.some(pair=>pair.includes(a)&&pair.includes(b)))return {score:100,label:'六合'};
+ if(THREE_HARMONY.some(group=>group.includes(a)&&group.includes(b)))return {score:94,label:'三合'};
+ if(SIX_CLASH.some(pair=>pair.includes(a)&&pair.includes(b)))return {score:30,label:'相沖'};
+ if(SIX_HARM.some(pair=>pair.includes(a)&&pair.includes(b)))return {score:45,label:'相害'};
+ return {score:70,label:'中性'};
+}
+function elementRelation(a,b){
+ if(a===b)return {score:84,label:'同五行'};
+ if(GENERATES[b]===a)return {score:96,label:'候選方生助基準方'};
+ if(GENERATES[a]===b)return {score:91,label:'基準方生助候選方'};
+ if(CONTROLS[b]===a)return {score:64,label:'候選方對基準方有制約'};
+ if(CONTROLS[a]===b)return {score:60,label:'基準方對候選方有制約'};
+ return {score:70,label:'五行互動'};
+}
+function candidateWithHour(base,hb,timeStr,exact){
+ if(exact)return calculate(base.dateStr,timeStr,base.tz);
+ const hs=mod((base.ds%5)*2+hb,10);const scores={...base.scores};scores[STEM_ELEMENT[hs]]+=1;HIDDEN[hb].forEach(([si,w])=>scores[STEM_ELEMENT[si]]+=w);
+ const max=Math.max(...Object.values(scores));const dominant=ELEMENTS.filter(e=>Math.abs(scores[e]-max)<1e-8);
+ return {...base,timeStr,hasTime:true,hs,hb,pillars:[...base.pillars,{label:'時柱',s:hs,b:hb}],scores,dominant};
+}
+function compatibilityScores(reference,candidate,purpose){
+ const refElement=STEM_ELEMENT[reference.ds],candElement=STEM_ELEMENT[candidate.ds];
+ const stem=elementRelation(refElement,candElement);
+ const dayBranch=branchRelation(reference.db,candidate.db);
+ const yearBranch=branchRelation(reference.yb,candidate.yb);
+ const monthBranch=branchRelation(reference.mb,candidate.mb);
+ const yinYang=STEM_POLARITY[reference.ds]!==STEM_POLARITY[candidate.ds]?92:76;
+ const refDist=normalizedElements(reference),candDist=normalizedElements(candidate);
+ const combined=Object.fromEntries(ELEMENTS.map(e=>[e,(refDist[e]+candDist[e])/2]));
+ const combinedBalance=entropyBalance(combined),candidateBalance=entropyBalance(candDist);
+ const love=stem.score*.48+dayBranch.score*.34+yearBranch.score*.10+yinYang*.08;
+ const mind=dayBranch.score*.32+monthBranch.score*.20+yinYang*.23+combinedBalance*.25;
+ const wellbeing=combinedBalance*.65+candidateBalance*.35;
+ const luck=stem.score*.30+dayBranch.score*.30+yearBranch.score*.22+combinedBalance*.18;
+ let weights={love:.45,mind:.20,wellbeing:.20,luck:.15};
+ if(purpose==='love')weights={love:.70,mind:.10,wellbeing:.10,luck:.10};
+ if(purpose==='wellbeing')weights={love:.15,mind:.25,wellbeing:.45,luck:.15};
+ if(purpose==='luck')weights={love:.20,mind:.20,wellbeing:.15,luck:.45};
+ const overall=love*weights.love+mind*weights.mind+wellbeing*weights.wellbeing+luck*weights.luck;
+ const reason=`日干：${stem.label}；日支：${dayBranch.label}；年支：${yearBranch.label}；合盤五行平衡象徵 ${Math.round(combinedBalance)} 分。`;
+ return {overall,love,mind,wellbeing,luck,reason};
+}
+function defaultMatchYears(){
+ const parsed=parsePickerDate($('birthDate').value);if(!parsed)return;
+ $('matchStartYear').value=Math.max(1200,parsed.y-5);$('matchEndYear').value=Math.min(10000,parsed.y+5);
+}
+function scoreClass(score){return score>=85?'score-high':score>=70?'score-mid':'score-low';}
+function bidirectionalCompatibility(reference,candidate,purpose,directionFloor){
+ const forward=compatibilityScores(reference,candidate,purpose);
+ const reverse=compatibilityScores(candidate,reference,purpose);
+ const average={};
+ ['overall','love','mind','wellbeing','luck'].forEach(key=>average[key]=(forward[key]+reverse[key])/2);
+ const baseToCandidate=forward.overall,candidateToBase=reverse.overall;
+ const mutual=baseToCandidate>=directionFloor&&candidateToBase>=directionFloor;
+ let directionStatus='雙向未達門檻',directionClass='match-none';
+ if(mutual){directionStatus='互相相合';directionClass='match-mutual';}
+ else if(baseToCandidate>=directionFloor){directionStatus='單向相合：基準方 → 候選方';directionClass='match-oneway';}
+ else if(candidateToBase>=directionFloor){directionStatus='單向相合：候選方 → 基準方';directionClass='match-oneway';}
+ return {...average,forward,reverse,baseToCandidate,candidateToBase,minimumDirectional:Math.min(baseToCandidate,candidateToBase),maximumDirectional:Math.max(baseToCandidate,candidateToBase),mutual,directionStatus,directionClass,directionFloor,reason:`基準方看候選：${forward.reason} 候選方看基準：${reverse.reason}`};
+}
+function renderMatchResults(rows,threshold,purpose){
+ const min=threshold==='most'?85:threshold==='quite'?70:0;
+ const directionFloor=threshold==='top'?70:min;
+ // Keep a candidate when either direction reaches the selected threshold, so one-way matches remain visible.
+ const qualified=rows.filter(r=>r.scores.maximumDirectional>=min).sort((a,b)=>{
+  if(a.scores.mutual!==b.scores.mutual)return a.scores.mutual?-1:1;
+  return b.scores.minimumDirectional-a.scores.minimumDirectional||b.scores.overall-a.scores.overall||b.scores.maximumDirectional-a.scores.maximumDirectional;
+ }).slice(0,100);
+ matchResultsData=qualified;
+ $('downloadMatchCsv').disabled=!qualified.length;
+ $('matchRows').innerHTML=qualified.length?qualified.map(r=>{
+  const s=r.scores;const label=s.overall>=85?'高雙向平均':s.overall>=70?'中高雙向平均':'雙向平均';
+  return `<tr><td>${r.date}</td><td>${BRANCHES[r.hb]}時<br><span class="mini">${HOUR_RANGES[r.hb]}</span></td><td><span class="match-direction ${s.directionClass}">${s.directionStatus}</span><br><span class="mini">判定門檻：${s.directionFloor} 分</span></td><td class="score-cell ${scoreClass(s.baseToCandidate)}">${s.baseToCandidate.toFixed(1)}</td><td class="score-cell ${scoreClass(s.candidateToBase)}">${s.candidateToBase.toFixed(1)}</td><td class="score-cell ${scoreClass(s.overall)}">${s.overall.toFixed(1)}<br><span class="mini">${label}</span></td><td class="score-cell ${scoreClass(s.love)}">${s.love.toFixed(1)}</td><td class="score-cell ${scoreClass(s.mind)}">${s.mind.toFixed(1)}</td><td class="score-cell ${scoreClass(s.wellbeing)}">${s.wellbeing.toFixed(1)}</td><td class="score-cell ${scoreClass(s.luck)}">${s.luck.toFixed(1)}</td><td class="match-reason">${s.reason}</td></tr>`;
+ }).join(''):'<tr><td colspan="11" class="muted">此分數門檻下沒有結果。可改選「頗相合」或「顯示排名最高的候選」。</td></tr>';
+ $('matchResults').classList.remove('hidden');
+ return {qualified,min,directionFloor};
+}
+function exportMatchCsv(){
+ if(!matchResultsData.length)return;
+ const rows=[['Candidate birth date','Best birth hour branch','Representative time','Direction status','Direction threshold','Base to candidate score','Candidate to base score','Bidirectional average','Love/partner symbolism (average)','Mind/rhythm symbolism (average)','Wellbeing balance symbolism (average)','Shared auspicious symbolism (average)','Reason']];
+ matchResultsData.forEach(r=>rows.push([r.date,BRANCHES[r.hb],HOUR_RANGES[r.hb],r.scores.directionStatus,r.scores.directionFloor,r.scores.baseToCandidate.toFixed(1),r.scores.candidateToBase.toFixed(1),r.scores.overall.toFixed(1),r.scores.love.toFixed(1),r.scores.mind.toFixed(1),r.scores.wellbeing.toFixed(1),r.scores.luck.toFixed(1),r.scores.reason]));
+ const csv='\ufeff'+rows.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n');
+ const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='bazi-partner-symbolic-match-bidirectional.csv';a.click();URL.revokeObjectURL(url);
+}
+function runMatchSearch(){
+ const token=++matchSearchToken;
+ let reference;
+ try{reference=calculate($('birthDate').value,$('birthTime').value,$('zone').value);}catch(e){$('matchStatus').textContent='請先修正基準出生資料：'+(e.message||'日期或時間無效。');return;}
+ const start=Number($('matchStartYear').value),end=Number($('matchEndYear').value);
+ if(!Number.isInteger(start)||!Number.isInteger(end)||start<1200||end>10000||end<start){$('matchStatus').textContent='請輸入有效年份範圍：1200 至 10000，且結束年份不可早於開始年份。';return;}
+ if(end-start>99){$('matchStatus').textContent='一次最多搜尋 100 個曆年。請縮窄年份範圍後再搜尋，以免瀏覽器處理過久。';return;}
+ matchResultsData=[];$('downloadMatchCsv').disabled=true;$('matchResults').classList.add('hidden');$('matchRows').innerHTML='';
+ const tz=$('zone').value,purpose=$('matchPurpose').value,threshold=$('matchThreshold').value;const directionFloor=threshold==='most'?85:threshold==='quite'?70:70;
+ const totalDays=Math.round((Date.UTC(end+1,0,1)-Date.UTC(start,0,1))/86400000);let processed=0;const bestPerDate=[];
+ const refTime=reference.hasTime?` ${reference.timeStr}`:'（基準出生時間未提供，按三柱比較）';
+ $('matchStatus').textContent=`正在搜尋 ${start}–${end} 年，共 ${totalDays.toLocaleString()} 個候選日期 × 12 個時辰。基準：${reference.dateStr}${refTime}；時區：${tz}。`;
+ function chunk(){
+  if(token!==matchSearchToken)return;
+  const until=Math.min(processed+35,totalDays);
+  while(processed<until){
+   const dt=new Date(Date.UTC(start,0,1+processed));const date=dateString(dt.getUTCFullYear(),dt.getUTCMonth()+1,dt.getUTCDate());
+   let base;
+   try{base=calculate(date,'',tz);}catch(err){processed++;continue;}
+   let best=null;
+   for(let hb=0;hb<12;hb++){
+    const time=HOUR_STARTS[hb];
+    // Recalculate at the selected clock time only near a solar-term boundary; elsewhere the date's month pillar cannot change during the day.
+    const cand=candidateWithHour(base,hb,time,base.boundaryDist<0.8);
+    const scores=bidirectionalCompatibility(reference,cand,purpose,directionFloor);
+    const rank=(x)=>[x.mutual?1:0,x.minimumDirectional,x.overall,x.maximumDirectional];
+    const better=!best||(()=>{const a=rank(scores),b=rank(best.scores);for(let k=0;k<a.length;k++){if(a[k]!==b[k])return a[k]>b[k];}return false;})();
+    if(better)best={date,hb,scores};
+   }
+   if(best)bestPerDate.push(best);
+   processed++;
+  }
+  const pct=Math.round(processed/totalDays*100);
+  $('matchStatus').textContent=`搜尋中：${processed.toLocaleString()} / ${totalDays.toLocaleString()} 日（${pct}%）。每個日期已比較十二個出生時辰。`;
+  if(processed<totalDays){setTimeout(chunk,0);return;}
+  if(token!==matchSearchToken)return;
+  const {qualified,min,directionFloor:usedDirectionFloor}=renderMatchResults(bestPerDate,threshold,purpose);
+  const bestOverall=bestPerDate.reduce((m,r)=>Math.max(m,r.scores.overall),0);
+  const mutualCount=bestPerDate.filter(r=>r.scores.mutual).length;
+  const oneWayCount=bestPerDate.filter(r=>r.scores.maximumDirectional>=usedDirectionFloor&&!r.scores.mutual).length;
+  const note=reference.hasTime?'基準命盤已包含四柱。':'基準出生時間未提供，僅以三柱作配對；補上時辰可改善比較資料完整度。';
+  $('matchStatus').textContent=`搜尋完成：檢查 ${totalDays.toLocaleString()} 個日期及每日期十二個時辰；方向判定門檻 ${usedDirectionFloor} 分。互相相合 ${mutualCount} 個日期；單向相合 ${oneWayCount} 個日期；符合搜尋門檻並顯示最高 ${qualified.length} 個。最高雙向平均分數 ${bestOverall.toFixed(1)}。${note} 可匯出包含雙向分數與方向狀態的 CSV。在「基準方 → 候選方」和「候選方 → 基準方」欄可比較雙方評分。`;
+ }
+ setTimeout(chunk,20);
+}
+
+// Full-year date mapping table
+let yearData=[];let filteredData=[];let page=0;const PAGE_SIZE=31;
+function dateString(y,m,d){return `${String(y).padStart(4,'0')}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;}
+
+// Custom calendar picker: native <input type="date"> controls generally cannot select year 10000.
+const MONTH_NAMES=['一月','二月','三月','四月','五月','六月','七月','八月','九月','十月','十一月','十二月'];
+let pickerYear=2000,pickerMonth=1;
+function parsePickerDate(value){
+ const match=/^(\d{4,5})-(\d{2})-(\d{2})$/.exec((value||'').trim());
+ if(!match)return null;const y=Number(match[1]),m=Number(match[2]),d=Number(match[3]);
+ if(y<1200||y>10000||m<1||m>12)return null;
+ const maxDay=new Date(Date.UTC(y,m,0)).getUTCDate();if(d<1||d>maxDay)return null;
+ return {y,m,d};
+}
+function syncPickerFromInput(){
+ const date=parsePickerDate($('birthDate').value);if(date){pickerYear=date.y;pickerMonth=date.m;}
+ renderDatePicker();
+}
+function renderDatePicker(){
+ $('pickerYear').value=pickerYear;$('pickerMonth').value=String(pickerMonth);
+ const firstDay=new Date(Date.UTC(pickerYear,pickerMonth-1,1)).getUTCDay();
+ const daysInMonth=new Date(Date.UTC(pickerYear,pickerMonth,0)).getUTCDate();
+ const selected=parsePickerDate($('birthDate').value);
+ const todayStr=dateInZone(new Date(),$('zone').value);
+ let html=['日','一','二','三','四','五','六'].map(day=>`<div class="calendar-weekday" role="columnheader">${day}</div>`).join('');
+ for(let i=0;i<firstDay;i++)html+='<span class="calendar-empty" aria-hidden="true"></span>';
+ for(let day=1;day<=daysInMonth;day++){
+  const value=dateString(pickerYear,pickerMonth,day);const isSelected=!!selected&&selected.y===pickerYear&&selected.m===pickerMonth&&selected.d===day;const isToday=value===todayStr;
+  html+=`<button type="button" class="calendar-day${isSelected?' selected':''}${isToday?' today':''}" data-pick-date="${value}" data-day="${day}" aria-label="${pickerYear}年${pickerMonth}月${day}日" aria-pressed="${isSelected?'true':'false'}">${day}</button>`;
+ }
+ $('calendarGrid').innerHTML=html;
+ $('prevMonth').disabled=pickerYear===1200&&pickerMonth===1;
+ $('nextMonth').disabled=pickerYear===10000&&pickerMonth===12;
+}
+function shiftPickerMonth(delta){
+ let y=pickerYear,m=pickerMonth+delta;if(m<1){m=12;y--;}else if(m>12){m=1;y++;}
+ if(y<1200||y>10000)return;pickerYear=y;pickerMonth=m;renderDatePicker();
+}
+function openDatePicker(){syncPickerFromInput();$('datePicker').classList.remove('hidden');$('toggleDatePicker').setAttribute('aria-expanded','true');}
+function closeDatePicker(){ $('datePicker').classList.add('hidden');$('toggleDatePicker').setAttribute('aria-expanded','false'); }
+function chooseBirthDate(value){$('birthDate').value=value;closeDatePicker();calcCurrent();defaultMatchYears();}
+function dateInZone(date,tz){const parts=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date).filter(p=>p.type!=='literal').map(p=>[p.type,p.value]));return dateString(Number(parts.year),Number(parts.month),Number(parts.day));}
+function buildYear(){
+ const y=Number($('yearSelect').value);if(!Number.isInteger(y)||y<1200||y>10000){$('yearSummary').textContent='年份必須介乎 1200 至 10000。';$('yearSummary').classList.remove('hidden');return;}
+ const tz=$('yearZone').value;yearData=[];const count=(Date.UTC(y+1,0,1)-Date.UTC(y,0,1))/86400000;
+ for(let offset=0;offset<count;offset++){
+  const calendarDate=new Date(Date.UTC(y,0,1+offset));
+  const ds=dateString(y,calendarDate.getUTCMonth()+1,calendarDate.getUTCDate());
+  const c=calculate(ds,'',tz);yearData.push({date:ds,c});
+ }
+ fillRoleFilter();applyFilters();
+ const counts={};yearData.forEach(x=>{const key=STEM_ROLE[x.c.ds].name;counts[key]=(counts[key]||0)+1;});
+ const leaders=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k,v])=>`${k} ${v}日`).join('；');
+ const doctorCount=yearData.filter(x=>careRoles(x.c).some(r=>r.id==='doctor')).length;
+ const vetCount=yearData.filter(x=>careRoles(x.c).some(r=>r.id==='veterinarian')).length;
+ $('yearSummary').textContent=`${y} 年共 ${yearData.length} 個日期。按本工具的日主天干映射，出現最多的主角色：${leaders}。照護角色映射日期：醫療官 ${doctorCount} 日、獸醫 ${vetCount} 日。這只是本工具的創意日期分類統計，不代表該年出生者的職業、能力或性格。`;
+ $('yearSummary').classList.remove('hidden');
+}
+function fillRoleFilter(){
+ const sel=$('roleFilter');const old=sel.value;
+ const mainOptions=STEM_ROLE.map((r,i)=>`<option value="main:${i}">${r.name}</option>`).join('');
+ const elementOptions=ELEMENTS.map(e=>`<option value="element:${e}">${EL_NAME[e]}：${ELEMENT_ROLE[e].name}</option>`).join('');
+ const branchOptions=BRANCH_ROLE.map((r,i)=>`<option value="branch:${i}">${BRANCHES[i]}（${ANIMALS[i]}）：${r.name}</option>`).join('');
+ const careOptions=Object.entries(CARE_ROLE).map(([e,r])=>`<option value="care:${e}">${EL_NAME[e]}：${r.name}</option>`).join('');
+ sel.innerHTML='<option value="all">全部角色</option><optgroup label="主角色 · 日主天干">'+mainOptions+'</optgroup><optgroup label="副角色 · 五行">'+elementOptions+'</optgroup><optgroup label="舞台風格 · 日支地支">'+branchOptions+'</optgroup><optgroup label="照護角色">'+careOptions+'</optgroup>';
+ if([...sel.options].some(o=>o.value===old))sel.value=old;
+}
+function applyFilters(){
+ const role=$('roleFilter').value;const q=$('dateSearch').value.trim().toLowerCase();
+ filteredData=yearData.filter(x=>{
+  const c=x.c;let roleOk=true;
+  if(role.startsWith('main:'))roleOk=String(c.ds)===role.split(':')[1];
+  else if(role.startsWith('element:'))roleOk=c.dominant.includes(role.split(':')[1]);
+  else if(role.startsWith('branch:'))roleOk=String(c.db)===role.split(':')[1];
+  else if(role.startsWith('care:'))roleOk=careRoles(c).some(r=>r.id===CARE_ROLE[role.split(':')[1]]?.id);
+  const careText=careRoles(c).map(r=>`${r.name} ${r.en} ${r.desc} ${r.aliases}`).join(' ');
+  const search=`${x.date} ${pillar(c.ys,c.yb)} ${pillar(c.ms,c.mb)} ${pillar(c.ds,c.db)} ${STEM_ROLE[c.ds].name} ${STEM_ROLE[c.ds].en} ${STEM_ROLE[c.ds].desc} ${c.dominant.map(e=>`${ELEMENT_ROLE[e].name} ${ELEMENT_ROLE[e].desc}`).join(' ')} ${BRANCH_ROLE[c.db].name} ${BRANCH_ROLE[c.db].desc} ${BRANCHES[c.db]} ${ANIMALS[c.db]} ${careText} ${c.db===8?'小丑 clown juggler 雜耍 jester':''}`.toLowerCase();
+  return roleOk&&(!q||search.includes(q));
+ });page=0;renderPage();
+}
+function renderPage(){
+ const start=page*PAGE_SIZE;const rows=filteredData.slice(start,start+PAGE_SIZE);
+ $('yearRows').innerHTML=rows.length?rows.map(x=>{const c=x.c;const care=careRoles(c).map(r=>r.name).join('／')||'—';return `<tr><td><button class="date-link" data-date="${x.date}">${x.date}</button></td><td>${pillar(c.ys,c.yb)}</td><td>${pillar(c.ms,c.mb)}</td><td>${pillar(c.ds,c.db)}</td><td>${STEM_ROLE[c.ds].name}</td><td>${c.dominant.map(e=>ELEMENT_ROLE[e].name).join('／')}</td><td>${BRANCHES[c.db]}（${ANIMALS[c.db]}）· ${BRANCH_ROLE[c.db].name}</td><td>${care}</td></tr>`}).join(''):'<tr><td colspan="8" class="muted">沒有符合條件的日期。</td></tr>';
+ $('pageInfo').textContent=filteredData.length?`${start+1}–${Math.min(start+PAGE_SIZE,filteredData.length)} / ${filteredData.length} 日`:'0 日';
+ $('prevPage').disabled=page===0;$('nextPage').disabled=(page+1)*PAGE_SIZE>=filteredData.length;
+}
+function exportCsv(){
+ if(!filteredData.length){alert('目前沒有可匯出的資料，請先產生全年對照。');return;}
+ const rows=[['Date','Year Pillar','Month Pillar','Day Pillar','Main Circus Role','Element Supporting Role','Day Branch','Day Branch Animal','Day Branch Circus Role','Care Role']];
+ filteredData.forEach(({date,c})=>rows.push([date,pillar(c.ys,c.yb),pillar(c.ms,c.mb),pillar(c.ds,c.db),STEM_ROLE[c.ds].name,c.dominant.map(e=>ELEMENT_ROLE[e].name).join('/'),BRANCHES[c.db],ANIMALS[c.db],BRANCH_ROLE[c.db].name,careRoles(c).map(r=>r.name).join('/') ]));
+ const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n');
+ const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`bazi-circus-roles-${$('yearSelect').value}.csv`;a.click();URL.revokeObjectURL(url);
+}
+function allRoleEntries(){
+ const entries=[];
+ STEM_ROLE.forEach((r,i)=>entries.push({type:'主角色 · 日主天干 '+STEMS[i],name:r.name,en:r.en,desc:r.desc,terms:`${r.name} ${r.en} ${r.desc}`}));
+ ELEMENTS.forEach(e=>entries.push({type:'副角色 · 五行 '+EL_NAME[e],name:ELEMENT_ROLE[e].name,en:'Supporting archetype',desc:ELEMENT_ROLE[e].desc,terms:`${ELEMENT_ROLE[e].name} ${ELEMENT_ROLE[e].desc}`}));
+ BRANCH_ROLE.forEach((r,i)=>entries.push({type:'舞台風格 · '+BRANCHES[i]+'（'+ANIMALS[i]+'）',name:r.name,en:'Stage-style symbol',desc:r.desc,terms:`${r.name} ${r.desc} ${BRANCHES[i]} ${ANIMALS[i]} ${i===8?'小丑 clown jester juggler 雜耍':''}`}));
+ Object.entries(CARE_ROLE).forEach(([e,r])=>entries.push({type:'照護角色 · 五行 '+EL_NAME[e],name:r.name,en:r.en,desc:r.desc,terms:`${r.name} ${r.en} ${r.desc} ${r.aliases}`}));
+ return entries;
+}
+function renderAllRoleSearch(){
+ const q=$('allRoleSearch').value.trim().toLowerCase();
+ const entries=allRoleEntries().filter(r=>!q||r.terms.toLowerCase().includes(q));
+ $('allRoleSearchResults').innerHTML=entries.length?entries.map(r=>`<div class="dict-item"><strong>${r.name}</strong><br><span>${r.type} · ${r.en}</span><p class="mini">${r.desc}</p></div>`).join(''):'<div class="dict-item">找不到符合的角色。試試中文名稱、英文名稱或別稱。</div>';
+ $('allRoleSearchCount').textContent=q?`找到 ${entries.length} 個角色映射。`:`共 ${entries.length} 個角色映射；輸入關鍵字即可篩選。`;
+}
+function initDictionary(){
+ $('stemDictionary').innerHTML=STEM_ROLE.map((r,i)=>`<div class="dict-item"><strong>${STEMS[i]} · ${STEM_POLARITY[i]}${EL_NAME[STEM_ELEMENT[i]]} → ${r.name}</strong><br><span>${r.en}</span><p class="mini">${r.desc}</p></div>`).join('');
+ $('elementDictionary').innerHTML=ELEMENTS.map(e=>`<div class="dict-item"><strong>${EL_NAME[e]} → ${ELEMENT_ROLE[e].name}</strong><p class="mini">${ELEMENT_ROLE[e].desc}</p></div>`).join('');
+ $('branchDictionary').innerHTML=BRANCH_ROLE.map((r,i)=>`<div class="dict-item"><strong>${BRANCHES[i]}（${ANIMALS[i]}）→ ${r.name}</strong><p class="mini">${r.desc}</p></div>`).join('');
+ $('careDictionary').innerHTML=Object.entries(CARE_ROLE).map(([e,r])=>`<div class="dict-item"><strong>${r.name}</strong><br><span>${EL_NAME[e]} · ${r.en}</span><p class="mini">${r.desc}</p><p class="mini">搜尋別稱：${r.aliases}</p></div>`).join('');
+ renderAllRoleSearch();
+}
+// Tabs and events
+$('calculate').addEventListener('click',calcCurrent);
+$('runMatchSearch').addEventListener('click',runMatchSearch);
+$('resetMatchYears').addEventListener('click',defaultMatchYears);
+$('downloadMatchCsv').addEventListener('click',exportMatchCsv);
+$('birthDate').addEventListener('change',()=>{calcCurrent();syncPickerFromInput();defaultMatchYears();});$('birthTime').addEventListener('change',calcCurrent);$('zone').addEventListener('change',()=>{calcCurrent();if(!$('datePicker').classList.contains('hidden'))renderDatePicker();});$('mode').addEventListener('change',calcCurrent);
+$('toggleDatePicker').addEventListener('click',()=>{$('datePicker').classList.contains('hidden')?openDatePicker():closeDatePicker();});
+$('prevMonth').addEventListener('click',()=>shiftPickerMonth(-1));$('nextMonth').addEventListener('click',()=>shiftPickerMonth(1));
+$('pickerMonth').innerHTML=MONTH_NAMES.map((m,i)=>`<option value="${i+1}">${m}</option>`).join('');
+$('pickerMonth').addEventListener('change',()=>{const m=Number($('pickerMonth').value);if(m===pickerMonth)return;pickerMonth=m;renderDatePicker();});
+function applyPickerYear(){const y=Number($('pickerYear').value);if(!Number.isInteger(y)||y<1200||y>10000){$('pickerYear').setCustomValidity('請輸入 1200 至 10000 之間的整數年份。');$('pickerYear').reportValidity();$('pickerYear').setCustomValidity('');$('pickerYear').value=pickerYear;return;}pickerYear=y;renderDatePicker();}
+$('applyPickerYear').addEventListener('click',applyPickerYear);$('pickerYear').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();applyPickerYear();}});
+$('calendarGrid').addEventListener('click',e=>{const day=e.target.closest('[data-day]');if(!day)return;const d=Number(day.dataset.day);const max=new Date(Date.UTC(pickerYear,pickerMonth,0)).getUTCDate();if(d<=max)chooseBirthDate(dateString(pickerYear,pickerMonth,d));});
+$('pickerToday').addEventListener('click',()=>{const value=dateInZone(new Date(),$('zone').value);chooseBirthDate(value);});
+document.addEventListener('pointerdown',e=>{if(!$('datePicker').classList.contains('hidden')&&!e.target.closest('.date-field'))closeDatePicker();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('datePicker').classList.contains('hidden')){closeDatePicker();$('toggleDatePicker').focus();}});
+$('todayExample').addEventListener('click',()=>{const now=new Date();chooseBirthDate(dateInZone(now,$('zone').value));$('birthTime').value='';});
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tabview').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.tab));}));
+$('buildYear').addEventListener('click',buildYear);$('roleFilter').addEventListener('change',applyFilters);$('dateSearch').addEventListener('input',applyFilters);$('clownFilter').addEventListener('click',()=>{if(!yearData.length)buildYear();$('roleFilter').value='branch:8';$('dateSearch').value='';applyFilters();});$('prevPage').addEventListener('click',()=>{if(page>0){page--;renderPage();}});$('nextPage').addEventListener('click',()=>{if((page+1)*PAGE_SIZE<filteredData.length){page++;renderPage();}});$('downloadCsv').addEventListener('click',exportCsv);$('allRoleSearch').addEventListener('input',renderAllRoleSearch);
+$('yearRows').addEventListener('click',e=>{const b=e.target.closest('[data-date]');if(!b)return;$('birthDate').value=b.dataset.date;$('birthTime').value='';$('zone').value=$('yearZone').value;calcCurrent();syncPickerFromInput();defaultMatchYears();document.querySelector('[data-tab="lookup"]').click();window.scrollTo({top:0,behavior:'smooth'});});
+$('yearSelect').addEventListener('keydown',e=>{if(e.key==='Enter')buildYear();});$('yearZone').addEventListener('change',()=>{if(yearData.length)buildYear();});
+initDictionary();syncPickerFromInput();calcCurrent();defaultMatchYears();buildYear();
+</script>
+</body>
+</html>
